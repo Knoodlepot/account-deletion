@@ -67,9 +67,9 @@
           To use Floriography you create an account, which stores your email with Firebase.
           Flower photos you take are uploaded to Firebase Storage, and your Garden Journal
           entries are saved to Firebase Firestore. When you identify a flower, your photo is
-          sent to our server-side function (a Firebase Cloud Function), which calls the
-          Anthropic Claude AI to generate the identification and story — your personal details
-          are never sent to Anthropic, only the image. Subscriptions are managed by RevenueCat.
+          sent directly from your device to DeepSeek's API to generate the identification
+          and story — your email address and account details are never sent, only the image.
+          Subscriptions are managed by RevenueCat.
         </p>
       <h2>4. What information we collect directly</h2>
         <p>We collect:</p>
@@ -133,15 +133,9 @@
       <h2>7. Server-side functions — Firebase Cloud Functions</h2>
         <p>
           We use Firebase Cloud Functions, operated by Google Ireland Limited (Gordon House,
-          Barrow Street, Dublin 4, Ireland), for two server-side operations:
+          Barrow Street, Dublin 4, Ireland), for account deletion and related server tasks:
         </p>
         <ul>
-          <li>
-            <strong>Flower identification</strong> — when you request an identification, the app
-            sends your photograph to our Cloud Function, which forwards it to Anthropic Claude
-            (see section 8) and returns the result to your device. The image is not stored
-            beyond the duration of the function call.
-          </li>
           <li>
             <strong>Account deletion</strong> — when you request account deletion, our Cloud
             Function removes your data from Firebase. Your IP address and account ID are
@@ -154,29 +148,28 @@
             Firebase Privacy & Security
           </a>
         </p>
-      <h2>8. AI features — Anthropic (Claude)</h2>
+      <h2>8. AI features — DeepSeek</h2>
         <p>
-          When you identify a flower, your photograph is forwarded from our Firebase Cloud
-          Function to Anthropic, PBC (548 Market Street, PMB 90375, San Francisco, CA 94104,
-          USA) for processing by the Claude AI model. Anthropic acts as our data processor.
+          When you identify a flower, the app sends your photograph and prompt directly from
+          your device to DeepSeek's API (Hangzhou DeepSeek Artificial Intelligence Basic
+          Technology Research Co., Ltd., Hangzhou, China), which returns the identification and
+          story. DeepSeek acts as our data processor for that request.
         </p>
         <p>
-          Anthropic receives the image and model parameters only. 
+          DeepSeek receives the image, the prompt, and your device's IP address as part of
+          the request. 
           <strong>
-            Your IP address, email, account identifier, and all other personal information are
-            not sent to Anthropic.
-          </strong> 
-          The API call originates from our server, not from your device.
+            Your email address, account identifier and journal entries are not sent to DeepSeek.
+          </strong>
         </p>
         <p>
-          Under Anthropic's Commercial Terms, API inputs and outputs are retained for a
-          maximum of 7 days for trust and safety purposes, then automatically deleted. Anthropic
-          does not use API content to train their models.
+          DeepSeek's API terms govern how requests are retained and whether they are used
+          for training. See their privacy policy for the current terms.
         </p>
         <p>
           Legal basis: performance of a contract (Article 6(1)(b)). 
-          <a href="https://www.anthropic.com/legal/privacy">
-            Anthropic Privacy Policy
+          <a href="https://www.deepseek.com/privacy">
+            DeepSeek Privacy Policy
           </a>
         </p>
       <h2>9. Location features — OpenStreetMap Nominatim</h2>
@@ -219,9 +212,7 @@
         </p>
       <h2>13. International transfers</h2>
         <p>
-          Several services above process data in the United States or Singapore. For each
-          transfer we rely on Standard Contractual Clauses and/or the UK-US Data Privacy
-          Framework where applicable. You can request details by emailing 
+          Several services above process data outside the United Kingdom, including in the United States, Singapore and China. Where the law requires it, we rely on appropriate safeguards for those transfers, and you can request details by emailing You can request details by emailing 
           <a href="mailto:knoodlepot@knoodlepotstudio.com">
             knoodlepot@knoodlepotstudio.com
           </a>.
@@ -231,7 +222,7 @@
           <li><strong>Account data and journal entries</strong> — until you delete your account; backups purged within 30 days.</li>
           <li><strong>Flower photographs</strong> — until you delete them or your account.</li>
           <li><strong>Purchase records (RevenueCat)</strong> — lifetime of account plus 6 years for legal and tax purposes.</li>
-          <li><strong>AI processing (Anthropic)</strong> — up to 7 days.</li>
+          <li><strong>AI processing (DeepSeek)</strong> — per DeepSeek's API terms.</li>
           <li><strong>Server logs (Vercel, Firebase Cloud Functions)</strong> — approximately 30 days.</li>
           <li><strong>Support correspondence</strong> — 2 years from last contact.</li>
         </ul>
