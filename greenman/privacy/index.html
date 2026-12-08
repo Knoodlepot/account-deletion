@@ -64,10 +64,10 @@
       <h2>3. The plain-English summary</h2>
         <p>
           Greenman does not require an account. The app stores your settings and preferences
-          locally on your device only. When you use the Cunning tier AI features, your question
-          is sent to our backend proxy service (Google Cloud Run), which calls the Anthropic
-          Claude AI — your question reaches the proxy but Anthropic only sees the proxy's
-          server IP, not your device. Purchases are managed by RevenueCat.
+          locally on your device only. It has no AI features at present, so nothing you type or
+          photograph is sent to a model. The app contacts the network only for purchase
+          verification (RevenueCat), promo codes, a version check, and downloading images for
+          the reference library.
         </p>
       <h2>4. What information we collect directly</h2>
         <p>We collect very little information:</p>
@@ -76,11 +76,6 @@
             <strong>Local preferences</strong> — your disclaimer acceptance, tier status, and
             any in-app settings are saved using local on-device storage (AsyncStorage). This
             data never leaves your device and we cannot access it.
-          </li>
-          <li>
-            <strong>AI queries (Cunning tier)</strong> — questions you send to the Ask the
-            Hedgewitch and other Cunning AI features are transmitted to our backend proxy
-            service. See section 6.
           </li>
           <li>
             <strong>Support correspondence</strong> — if you email us, we keep the message so
@@ -93,46 +88,16 @@
         </p>
       <h2>5. Hosting — GitHub Pages</h2>
         <p>This page is hosted by GitHub Pages (GitHub, Inc.). When you visit it, GitHub may record your IP address, browser type, page requested and a timestamp in standard server logs.</p>
-      <h2>6. AI features — backend proxy and Anthropic (Claude)</h2>
+      <h2>6. AI features</h2>
         <p>
-          The Cunning tier includes AI features (Ask the Hedgewitch, Ritual Builder, Plant
-          Recognition, and others). When you use these features, your question and any relevant
-          context are sent from your device to our backend proxy service, hosted on Google Cloud
-          Run (Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA).
-        </p>
-        <p>Our backend proxy receives:</p>
-        <ul>
-          <li>The text of your question</li>
-          <li>Any context selected by the app to help answer it (reference content from the app)</li>
-          <li>Your device's IP address (as part of the standard HTTP request)</li>
-        </ul>
-        <p>
-          The proxy then forwards the question and context to 
-          <strong>Anthropic, PBC</strong> (548 Market Street, PMB 90375, San Francisco, CA
-          94104, USA) for processing by the Claude AI model. 
-          <strong>
-            Anthropic receives the question content only — it does not receive your IP address
-            or any personal information.
-          </strong> 
-          The call to Anthropic originates from our server, not from your device.
+          Greenman does not currently include any AI features. Earlier versions described AI
+          tools such as Ask the Hedgewitch, the Ritual Builder and Plant Recognition. Those
+          tools have been removed, and the app no longer sends questions, images or any other
+          content to an AI service or to any third-party model provider.
         </p>
         <p>
-          Under Anthropic's Commercial Terms, API inputs and outputs are retained for a
-          maximum of 7 days for trust and safety purposes, then automatically deleted. Anthropic
-          does not use API content to train their models.
-        </p>
-        <p>
-          Legal basis: performance of a contract (Article 6(1)(b)) — you have purchased Cunning
-          tier access to use these features.
-        </p>
-        <p>
-          <a href="https://www.anthropic.com/legal/privacy">
-            Anthropic Privacy Policy
-          </a> 
-          · 
-          <a href="https://cloud.google.com/terms/cloud-privacy-notice">
-            Google Cloud Privacy Notice
-          </a>
+          If AI features are introduced in a future version, this policy will be updated before
+          they are released, and the processors involved will be named here.
         </p>
       <h2>7. Subscriptions and payments — RevenueCat</h2>
         <p>
@@ -186,9 +151,8 @@
         <ul>
           <li><strong>Local preferences</strong> — stored on your device; cleared when you uninstall the app.</li>
           <li><strong>Purchase records (RevenueCat)</strong> — lifetime of your RevenueCat account plus 6 years for legal and tax purposes.</li>
-          <li><strong>AI query logs (Anthropic)</strong> — up to 7 days.</li>
-          <li><strong>Backend proxy logs (Google Cloud Run)</strong> — standard Google Cloud logging retention, typically up to 30 days.</li>
-          <li><strong>Vercel logs</strong> — approximately 30 days.</li>
+          <li><strong>Backend logs (Firebase Cloud Functions)</strong> — standard Google Cloud logging retention, typically up to 30 days.</li>
+          <li><strong>Hosting logs (GitHub Pages)</strong> — held by GitHub under its own retention policy.</li>
           <li><strong>Support correspondence</strong> — 2 years from last contact.</li>
         </ul>
         <p>
@@ -199,7 +163,8 @@
         <p>
           We use industry-standard measures including encryption in transit (TLS). The app
           requires no account, and the only personal data that reaches our backend is your IP
-          address, which is not stored beyond standard server log retention. In the unlikely
+          address, as part of ordinary HTTPS requests, which is not stored beyond standard
+          server log retention. In the unlikely
           event of a breach, we will notify the ICO within 72 hours as required by UK GDPR.
         </p>
       <h2>14. Age restriction</h2>
